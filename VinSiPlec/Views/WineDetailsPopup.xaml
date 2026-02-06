@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="VinSiPlec.Views.WineDetailsPopup"
+               x:Name="wineDetailsPopup">
+
+    <Border BackgroundColor="White"
+            Stroke="Gray"
+            StrokeThickness="2"
+            Padding="20"
+            WidthRequest="400"
+            HeightRequest="500">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="10"/>
+        </Border.StrokeShape>
+
+        <ScrollView>
+            <StackLayout Spacing="15">
+                <!-- Header -->
+                <Grid>
+                    <Label Text="Detalii" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center"
+                           TextColor="DarkRed"/>
+                    <Button Text="✕" 
+                            BackgroundColor="Transparent"
+                            TextColor="Gray"
+                            FontSize="18"
+                            WidthRequest="30"
+                            HeightRequest="30"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start"
+                            Clicked="OnCloseClicked"/>
+                </Grid>
+
+                <BoxView HeightRequest="1" BackgroundColor="LightGray"/>
+
+                <!-- Wine Information -->
+                <StackLayout Spacing="10">
+                    <Label Text="Informatii Vin" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="DarkBlue"/>
+
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto, Auto" 
+                          ColumnDefinitions="120,*" 
+                          RowSpacing="8"
+                          ColumnSpacing="10">
+
+                        <Label Grid.Row="0" Grid.Column="0" Text="Name:" FontAttributes="Bold"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding WineName}" TextColor="DarkGreen"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Brand:" FontAttributes="Bold"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding WineBrand}"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Color:" FontAttributes="Bold"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding WineColor}"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Type:" FontAttributes="Bold"/>
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding WineType}"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="Price:" FontAttributes="Bold"/>
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding WinePrice, StringFormat='{0:F2} RON'}" TextColor="DarkRed" FontAttributes="Bold"/>
+
+                        <Label Grid.Row="5" Grid.Column="0" Text="Stock:" FontAttributes="Bold"/>
+                        <Label Grid.Row="5" Grid.Column="1" Text="{Binding Stock}" TextColor="DarkSlateGray"/>
+
+                    </Grid>
+                </StackLayout>
+
+                <BoxView HeightRequest="1" BackgroundColor="LightGray"/>
+
+                <!-- Shop Information -->
+                <StackLayout Spacing="10" IsVisible="{Binding Shop, Converter={StaticResource IsNotNullConverter}}">
+                    <Label Text="Gasiti in magazin" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="DarkBlue"/>
+
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" 
+                          ColumnDefinitions="120,*" 
+                          RowSpacing="8"
+                          ColumnSpacing="10">
+
+                        <Label Grid.Row="0" Grid.Column="0" Text="Shop Name:" FontAttributes="Bold"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Shop.WineShopName}" TextColor="DarkGreen"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Address:" FontAttributes="Bold"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Shop.WineShopAddress}" LineBreakMode="WordWrap"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Phone:" FontAttributes="Bold"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Shop.PhoneNumber}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPhoneNumberTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Email:" FontAttributes="Bold"/>
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Shop.Email}" TextColor="Blue">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEmailTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <!-- Map Button -->
+                    <Button Text="View on Map" 
+                            BackgroundColor="DarkBlue"
+                            TextColor="White"
+                            Clicked="OnViewMapClicked"
+                            Margin="0,10,0,0"/>
+                </StackLayout>
+
+                <!-- Actions -->
+                <StackLayout Orientation="Horizontal" 
+                             HorizontalOptions="Center" 
+                             Spacing="20"
+                             Margin="0,20,0,0">
+                    <Button Text="Close" 
+                            BackgroundColor="Gray"
+                            TextColor="White"
+                            WidthRequest="100"
+                            Clicked="OnCloseClicked"/>
+                    <Button Text="Edit Wine" 
+                            BackgroundColor="DarkGreen"
+                            TextColor="White"
+                            WidthRequest="100"
+                            Clicked="OnEditWineClicked"/>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </Border>
+</toolkit:Popup>

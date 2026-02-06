@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VinSiPlec.Views.EditWinePopup"
+             Title="Edit Wine">
+
+    <Grid BackgroundColor="#80000000">
+        <!-- Modal Background -->
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding CloseCommand}" />
+        </Grid.GestureRecognizers>
+
+        <!-- Popup Container -->
+        <Frame BackgroundColor="White"
+               CornerRadius="15"
+               HasShadow="True"
+               Padding="0"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               WidthRequest="350"
+               MaximumHeightRequest="500">
+
+            <Frame.GestureRecognizers>
+                <TapGestureRecognizer />
+                <!-- Prevent tap through -->
+            </Frame.GestureRecognizers>
+
+            <ScrollView>
+                <StackLayout Padding="25,20">
+                    <!-- Header -->
+                    <Grid Margin="0,0,0,20">
+                        <Label Text="Edit Wine"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               HorizontalOptions="Center" />
+
+                        <Button Text="×"
+                                FontSize="24"
+                                BackgroundColor="Transparent"
+                                TextColor="#95A5A6"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                WidthRequest="30"
+                                HeightRequest="30"
+                                Command="{Binding CloseCommand}" />
+                    </Grid>
+
+                    <!-- Wine Name -->
+                    <StackLayout Margin="0,0,0,15">
+                        <Label Text="Wine Name"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               Margin="0,0,0,5" />
+                        <Entry Text="{Binding EditableWine.WineName}"
+                               FontSize="14"
+                               BackgroundColor="#F8F9FA"
+                               TextColor="#2C3E50"
+                               Placeholder="Enter wine name" />
+                    </StackLayout>
+
+                    <!-- Wine Brand -->
+                    <StackLayout Margin="0,0,0,15">
+                        <Label Text="Brand"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               Margin="0,0,0,5" />
+                        <Entry Text="{Binding EditableWine.WineBrand}"
+                               FontSize="14"
+                               BackgroundColor="#F8F9FA"
+                               TextColor="#2C3E50"
+                               Placeholder="Enter brand name" />
+                    </StackLayout>
+
+                    <!-- Wine Color -->
+                    <StackLayout Margin="0,0,0,15">
+                        <Label Text="Color"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               Margin="0,0,0,5" />
+                        <Picker x:Name="ColorPicker"
+                                Title="Select Color"
+                                FontSize="14"
+                                BackgroundColor="#F8F9FA"
+                                TextColor="#2C3E50"
+                                SelectedItem="{Binding EditableWine.WineColor}">
+                            <Picker.Items>
+                                <x:String>Red</x:String>
+                                <x:String>White</x:String>
+                                <x:String>Rose</x:String>
+                                <x:String>Sparkling</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </StackLayout>
+
+                    <!-- Wine Type -->
+                    <StackLayout Margin="0,0,0,15">
+                        <Label Text="Type"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               Margin="0,0,0,5" />
+                        <Picker x:Name="TypePicker"
+                                Title="Select Type"
+                                FontSize="14"
+                                BackgroundColor="#F8F9FA"
+                                TextColor="#2C3E50"
+                                SelectedItem="{Binding EditableWine.WineType}">
+                            <Picker.Items>
+                                <x:String>Dry</x:String>
+                                <x:String>Semi-Dry</x:String>
+                                <x:String>Sweet</x:String>
+                                <x:String>Semi-Sweet</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </StackLayout>
+
+                    <!-- Wine Price -->
+                    <StackLayout Margin="0,0,0,25">
+                        <Label Text="Price (RON)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               Margin="0,0,0,5" />
+                        <Entry Text="{Binding EditableWine.WinePrice}"
+                               FontSize="14"
+                               BackgroundColor="#F8F9FA"
+                               TextColor="#2C3E50"
+                               Keyboard="Numeric"
+                               Placeholder="Enter price" />
+                    </StackLayout>
+
+                    <!-- Action Buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <Button Grid.Column="0"
+                                Text="Cancel"
+                                FontSize="16"
+                                BackgroundColor="#95A5A6"
+                                TextColor="White"
+                                CornerRadius="8"
+                                HeightRequest="45"
+                                Command="{Binding CloseCommand}" />
+
+                        <Button Grid.Column="1"
+                                Text="Save"
+                                FontSize="16"
+                                BackgroundColor="#27AE60"
+                                TextColor="White"
+                                CornerRadius="8"
+                                HeightRequest="45"
+                                Command="{Binding SaveCommand}" />
+                    </Grid>
+                </StackLayout>
+            </ScrollView>
+        </Frame>
+    </Grid>
+</ContentPage>

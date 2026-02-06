@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="VinSiPlec.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:VinSiPlec.Views"
+    Title="VinSiPlec">
+
+    <!-- Login Flow -->
+    <ShellContent
+        Route="login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Shell.FlyoutBehavior="Disabled" />
+
+    <ShellContent
+        Route="register"
+        ContentTemplate="{DataTemplate views:RegisterPage}"
+        Shell.FlyoutBehavior="Disabled" />
+  
+
+    <!-- Main App -->
+    <TabBar Route="main">
+        <Tab Title="Vinuri" Icon="home.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:HomePage}" />
+        </Tab>
+
+        <Tab Title="Magazine" Icon="shop_icon.png">
+            <ShellContent
+        Title="Magazine Vinuri"
+        ContentTemplate="{DataTemplate views:WineShopsPage}"
+        Route="wineshops" />
+        </Tab>
+        <Tab Title="Cautati" Icon="search.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:SearchPage}" />
+        </Tab>
+        <Tab Title="Profil" Icon="profile.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:ProfilePage}" />
+        </Tab>
+        <Tab Title="Admin" Icon="admin.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:AdminPage}" />
+        </Tab>
+    </TabBar>
+
+
+</Shell>

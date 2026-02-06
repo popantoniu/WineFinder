@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:VinSiPlec.ViewModel"
+             x:Class="VinSiPlec.Views.LoginPage"
+             Title="Login">
+
+    <!-- the bindingcontext will be set in code-behind -->
+    <Grid Padding="20" RowSpacing="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- App Logo/Title -->
+        <Label Grid.Row="0" 
+               Text="VinSiPlec" 
+               FontSize="32" 
+               HorizontalOptions="Center"
+               Margin="0,40,0,20" />
+
+        <!-- Username Entry -->
+        <Frame Grid.Row="1" 
+               BorderColor="LightGray" 
+               HasShadow="False" 
+               CornerRadius="10" 
+               Padding="10">
+            <Entry Placeholder="Username" 
+                   Text="{Binding Username}" 
+                   ClearButtonVisibility="WhileEditing" />
+        </Frame>
+
+        <!-- Password Entry -->
+        <Frame Grid.Row="2" 
+               BorderColor="LightGray" 
+               HasShadow="False" 
+               CornerRadius="10" 
+               Padding="10">
+            <Entry Placeholder="Password" 
+                   Text="{Binding Password}" 
+                   IsPassword="True" 
+                   ClearButtonVisibility="WhileEditing" />
+        </Frame>
+
+        <!-- Error Message -->
+        <Label Grid.Row="3" 
+               Text="{Binding ErrorMessage}" 
+               TextColor="Red" 
+               IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+
+        <!-- Login Button -->
+        <Button Grid.Row="4" 
+                Text="LOG IN" 
+                Command="{Binding LoginCommand}"
+                BackgroundColor="#3498db" 
+                TextColor="White" 
+                CornerRadius="10"
+                HeightRequest="50" />
+
+        <!-- Register Button -->
+        <StackLayout Grid.Row="5" 
+                     HorizontalOptions="Center" 
+                     VerticalOptions="End" 
+                     Orientation="Horizontal" 
+                     Margin="0,0,0,20">
+            <Label Text="Don't have an account? " 
+                   VerticalOptions="Center" />
+            <Button Text="Register" 
+                    Command="{Binding RegisterCommand}" 
+                    BackgroundColor="Transparent" 
+                    TextColor="#3498db" 
+                    FontAttributes="Bold" />
+        </StackLayout>
+
+        <!-- Activity Indicator -->
+        <ActivityIndicator Grid.RowSpan="6" 
+                         IsRunning="{Binding IsBusy}" 
+                         IsVisible="{Binding IsBusy}" 
+                         HorizontalOptions="Center" 
+                         VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

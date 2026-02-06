@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VinSiPlec.Views.HomePage"
+             Title="Colectia VinSiPlec"
+             xmlns:views="clr-namespace:VinSiPlec.Views"
+             BackgroundColor="#FAFAFA">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackLayout Grid.Row="0" 
+                     BackgroundColor="White" 
+                     Padding="20,15">
+            <Label Text="Vinuri Timisoara" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   TextColor="#2C3E50" 
+                   HorizontalOptions="Center" />
+            <Label Text="Descoperiti cele mai bune vinuri" 
+                   FontSize="14" 
+                   TextColor="#7F8C8D" 
+                   HorizontalOptions="Center" 
+                   Margin="0,5,0,0" />
+        </StackLayout>
+        
+        
+        
+
+        <!-- Wine Table -->
+        <ScrollView Grid.Row="1" Padding="15,20">
+            <StackLayout>
+                <!-- Loading Indicator -->
+                <ActivityIndicator x:Name="LoadingIndicator" 
+                                   IsVisible="{Binding IsLoading}" 
+                                   IsRunning="{Binding IsLoading}" 
+                                   Color="#8E44AD" 
+                                   VerticalOptions="CenterAndExpand" />
+
+                <!-- Table Container -->
+                <Frame BackgroundColor="White" 
+                       HasShadow="True" 
+                       CornerRadius="12" 
+                       Padding="0" 
+                       IsVisible="{Binding IsNotLoading}">
+
+                    <!-- Table Header -->
+                    <StackLayout>
+                        <Grid BackgroundColor="#F8F9FA" 
+                              Padding="15,12" 
+                              HeightRequest="50">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="1.5*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                                
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0" Text="Wine" FontSize="12" FontAttributes="Bold" TextColor="#2C3E50" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Brand" FontSize="12" FontAttributes="Bold" TextColor="#2C3E50" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="Color" FontSize="12" FontAttributes="Bold" TextColor="#2C3E50" VerticalOptions="Center" />
+                            <Label Grid.Column="3" Text="Type" FontSize="12" FontAttributes="Bold" TextColor="#2C3E50" VerticalOptions="Center" />
+                            <Label Grid.Column="4" Text="Price" FontSize="12" FontAttributes="Bold" TextColor="#2C3E50" VerticalOptions="Center" />
+                            
+                        </Grid>
+
+                        <!-- Table Body -->
+                        <CollectionView x:Name="WinesCollectionView" 
+                                        ItemsSource="{Binding Wines}" 
+                                        BackgroundColor="White">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="15,12" 
+                                          HeightRequest="70" 
+                                          BackgroundColor="White">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="1*" />
+                                            
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Wine Name -->
+                                        <Label Grid.Column="0"
+                                               Text="{Binding WineName}"
+                                               FontSize="13"
+                                               FontAttributes="Bold"
+                                               TextColor="#2C3E50"
+                                               VerticalOptions="Center"
+                                               LineBreakMode="TailTruncation">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type views:HomePage}}, Path=BindingContext.ShowWinePopupCommand}"
+                                                CommandParameter="{Binding .}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+
+
+                                        <!-- Brand -->
+                                        <Label Grid.Column="1" 
+                                               Text="{Binding WineBrand}" 
+                                               FontSize="12" 
+                                               TextColor="#34495E" 
+                                               VerticalOptions="Center" 
+                                               LineBreakMode="TailTruncation" />
+
+                                        <!-- Color with colored indicator -->
+                                        <StackLayout Grid.Column="2" 
+                                                     Orientation="Horizontal" 
+                                                     VerticalOptions="Center" 
+                                                     Spacing="5">
+                                            <Ellipse Fill="{Binding WineColor, Converter={StaticResource ColorToBrushConverter}}" 
+                                                     WidthRequest="8" 
+                                                     HeightRequest="8" 
+                                                     VerticalOptions="Center" />
+                                            <Label Text="{Binding WineColor}" 
+                                                   FontSize="11" 
+                                                   TextColor="#7F8C8D" 
+                                                   VerticalOptions="Center" />
+                                        </StackLayout>
+
+                                        <!-- Type -->
+                                        <Label Grid.Column="3" 
+                                               Text="{Binding WineType}" 
+                                               FontSize="11" 
+                                               TextColor="#7F8C8D" 
+                                               VerticalOptions="Center" />
+
+                                        <!-- Price -->
+                                        <Label Grid.Column="4" 
+                                               Text="{Binding WinePrice, StringFormat='RON {0:F0}'}" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold" 
+                                               TextColor="#27AE60" 
+                                               VerticalOptions="Center" />
+
+                                        
+
+                                        <!-- Row Separator -->
+                                        <BoxView Grid.ColumnSpan="5" 
+                                                 BackgroundColor="#ECF0F1" 
+                                                 HeightRequest="1" 
+                                                 VerticalOptions="End" 
+                                                 HorizontalOptions="FillAndExpand" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

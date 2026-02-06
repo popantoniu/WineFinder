@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="VinSiPlec.Views.AdminPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:microcharts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             Title="Admin Panel"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Refresh" 
+                     Command="{Binding RefreshCommand}"
+                     IconImageSource="refresh.png" />
+        <ToolbarItem Text="Logout" 
+                     Command="{Binding LogoutCommand}"
+                     IconImageSource="logout.png" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="20">
+
+                <!-- Header -->
+                <Label Text="Panou Administrator" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="{DynamicResource PrimaryTextColor}" />
+
+                <!-- Error Message -->
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="Red"
+                       FontSize="14"
+                       IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                       HorizontalOptions="Center" />
+
+                <!-- User Management Section -->
+                <Frame BackgroundColor="{DynamicResource CardBackgroundColor}"
+                       HasShadow="True"
+                       CornerRadius="10"
+                       Padding="15">
+
+                    <StackLayout Spacing="15">
+                        <Label Text="Utilizatori" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}" />
+
+                        <!-- Users List -->
+                        <CollectionView ItemsSource="{Binding Users}"
+                                        SelectionMode="None"
+                                        BackgroundColor="Transparent">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="10"
+                                          BackgroundColor="{DynamicResource CardBackgroundColor}">
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- User Info -->
+                                        <StackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                                            <Label Text="{Binding Username}" 
+                                                   FontSize="16" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="{DynamicResource PrimaryTextColor}" />
+                                            <Label Text="{Binding Email}" 
+                                                   FontSize="14"
+                                                   TextColor="{DynamicResource SecondaryTextColor}" />
+                                            <Label Text="{Binding Role, StringFormat='Role: {0}'}" 
+                                                   FontSize="12"
+                                                   FontAttributes="Italic"
+                                                   TextColor="{Binding Role, Converter={StaticResource RoleToColorConverter}}" />
+                                        </StackLayout>
+
+                                        <!-- Action Buttons -->
+                                        <StackLayout Grid.Row="0" Grid.Column="1" 
+                                                     Orientation="Horizontal" 
+                                                     Spacing="10"
+                                                     VerticalOptions="Center">
+
+                                            <Button Text="{Binding Role, Converter={StaticResource RoleToggleTextConverter}}"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleUserRoleCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    BackgroundColor="{DynamicResource WarningColor}"
+                                                    TextColor="White"
+                                                    FontSize="12"
+                                                    Padding="10,5" />
+
+                                            <Button Text="Delete"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteUserCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    BackgroundColor="{DynamicResource DangerColor}"
+                                                    TextColor="White"
+                                                    FontSize="12"
+                                                    Padding="10,5" />
+                                        </StackLayout>
+
+                                        <!-- Separator -->
+                                        <BoxView Grid.Row="1" Grid.ColumnSpan="2"
+                                                 Height="1"
+                                                 BackgroundColor="{DynamicResource SeparatorColor}"
+                                                 Margin="0,10,0,0" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                            <CollectionView.EmptyView>
+                                <StackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                                    <Label Text="No users found" 
+                                           FontSize="16"
+                                           TextColor="{DynamicResource SecondaryTextColor}"
+                                           HorizontalOptions="Center" />
+                                </StackLayout>
+                            </CollectionView.EmptyView>
+                        </CollectionView>
+
+                        <!-- Load Users Button -->
+                        <Button Text="Refresh Users"
+                                Command="{Binding LoadUsersCommand}"
+                                BackgroundColor="{DynamicResource PrimaryColor}"
+                                TextColor="White"
+                                FontSize="16"
+                                Padding="20,10"
+                                HorizontalOptions="Fill" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Statistics Section -->
+                <Frame BackgroundColor="{DynamicResource CardBackgroundColor}"
+                       HasShadow="True"
+                       CornerRadius="10"
+                       Padding="15">
+
+                    <StackLayout Spacing="15">
+                        <Label Text="Statistici" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}" />
+
+                        <Grid RowSpacing="15" ColumnSpacing="10">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Total Users -->
+                            <StackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                                <Label Text="Total Users" 
+                                       FontSize="14"
+                                       TextColor="{DynamicResource SecondaryTextColor}" />
+                                <Label Text="{Binding TotalUsersCount}" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource PrimaryColor}" />
+                            </StackLayout>
+
+                            <!-- Online Users -->
+                            <StackLayout Grid.Row="0" Grid.Column="1" Spacing="5">
+                                <Label Text="Online Users" 
+                                       FontSize="14"
+                                       TextColor="{DynamicResource SecondaryTextColor}" />
+                                <Label Text="{Binding OnlineUsersCount}" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="Green" />
+                            </StackLayout>
+
+                            <!-- Administrator Users -->
+                            <StackLayout Grid.Row="1" Grid.Column="0" Spacing="5">
+                                <Label Text="Administrators" 
+                                       FontSize="14"
+                                       TextColor="{DynamicResource SecondaryTextColor}" />
+                                <Label Text="{Binding AdminUsersCount}" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="#FF6B35" />
+                            </StackLayout>
+
+                            <!-- Regular Users -->
+                            <StackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                                <Label Text="Regular Users" 
+                                       FontSize="14"
+                                       TextColor="{DynamicResource SecondaryTextColor}" />
+                                <Label Text="{Binding RegularUsersCount}" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="#4A90E2" />
+                            </StackLayout>
+
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+                <Frame BackgroundColor="{DynamicResource CardBackgroundColor}"
+       HasShadow="True"
+       CornerRadius="10"
+       Padding="15">
+                    <StackLayout Spacing="20">
+                        <Label Text="Grafice Vinuri" 
+               FontSize="18" 
+               FontAttributes="Bold"
+               TextColor="{DynamicResource PrimaryTextColor}" />
+
+                        <!-- Chart 1: Wine Count by Color -->
+                        <StackLayout Spacing="10">
+                            <Label Text="Distributie dupa culoare" 
+                   FontSize="16" 
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource PrimaryTextColor}" />
+                            <microcharts:ChartView Chart="{Binding WineColorChart}"
+                                   HeightRequest="200"
+                                   BackgroundColor="Transparent" />
+                        </StackLayout>
+
+                        <!-- Chart 2: Stock Value by Wine Shop -->
+                        <StackLayout Spacing="10">
+                            <Label Text="Stoc per magazin" 
+                   FontSize="16" 
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource PrimaryTextColor}" />
+                            <microcharts:ChartView Chart="{Binding StockValueChart}"
+                                   HeightRequest="200"
+                                   BackgroundColor="Transparent" />
+                        </StackLayout>
+
+                        <!-- Chart 3: Average Price by Type -->
+                        <StackLayout Spacing="10">
+                            <Label Text="Pretul mediu pe tip" 
+                   FontSize="16" 
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource PrimaryTextColor}" />
+                            <microcharts:ChartView Chart="{Binding AveragePriceChart}"
+                                   HeightRequest="200"
+                                   BackgroundColor="Transparent" />
+                        </StackLayout>
+
+                        <!-- Refresh Charts Button -->
+                        <Button Text="Reincarcare Grafice"
+                Command="{Binding RefreshChartsCommand}"
+                BackgroundColor="{DynamicResource PrimaryColor}"
+                TextColor="White"
+                FontSize="16"
+                Padding="20,10"
+                HorizontalOptions="Fill" />
+                    </StackLayout>
+                </Frame>
+
+
+
+            </StackLayout>
+        </ScrollView>
+        
+
+        <!-- Loading Overlay -->
+        <Grid IsVisible="{Binding IsBusy}"
+              BackgroundColor="#80000000">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               Color="{DynamicResource PrimaryColor}"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center" />
+        </Grid>
+        
+        
+    </Grid>
+    
+</ContentPage>
